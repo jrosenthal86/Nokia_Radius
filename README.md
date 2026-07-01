@@ -464,4 +464,4 @@ docker exec freeradius sh -c 'cat /var/log/freeradius/radacct/172.20.100.3/detai
 containerlab destroy -t topo.clab.yml
 ```
 
----
+---# Nokia_Radius
