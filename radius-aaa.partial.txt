@@ -1,0 +1,188 @@
+# Nokia_Radius lab — RADIUS AAA partial startup-config (MD-CLI)
+# Applied on top of the default SR OS config by containerlab at deploy time.
+# Loaded on BOTH sr1 and e2n. See README for the full explanation.
+configure {
+    system {
+        security {
+            aaa {
+                remote-servers {
+                    radius {
+                        admin-state enable
+                        authorization true
+                        accounting true
+                        accounting-port 1813
+                        port 1812
+                        use-default-template true
+                        server 1 {
+                            address 172.20.100.100
+                            secret "clab-secret"
+                        }
+                    }
+                }
+                local-profiles {
+                    profile "read-only" {
+                        default-action deny-all
+                        entry 10 {
+                            match "show"
+                            action permit
+                        }
+                        entry 20 {
+                            match "state"
+                            action permit
+                        }
+                        entry 30 {
+                            match "info"
+                            action permit
+                        }
+                        entry 40 {
+                            match "ping"
+                            action permit
+                        }
+                        entry 50 {
+                            match "traceroute"
+                            action permit
+                        }
+                        entry 60 {
+                            match "exec"
+                            action permit
+                        }
+                        entry 70 {
+                            match "exit"
+                            action permit
+                        }
+                        entry 80 {
+                            match "help"
+                            action permit
+                        }
+                        entry 90 {
+                            match "logout"
+                            action permit
+                        }
+                        entry 100 {
+                            match "password"
+                            action permit
+                        }
+                        entry 110 {
+                            match "enable"
+                            action permit
+                        }
+                        entry 120 {
+                            match "environment"
+                            action permit
+                        }
+                    }
+                    profile "read-write" {
+                        default-action permit-all
+                        entry 10 {
+                            match "admin system security"
+                            action deny
+                        }
+                        entry 20 {
+                            match "admin reboot"
+                            action deny
+                        }
+                    }
+                    profile "service-config" {
+                        default-action deny-all
+                        entry 10 {
+                            match "show"
+                            action permit
+                        }
+                        entry 20 {
+                            match "state"
+                            action permit
+                        }
+                        entry 30 {
+                            match "info"
+                            action permit
+                        }
+                        entry 40 {
+                            match "exec"
+                            action permit
+                        }
+                        entry 50 {
+                            match "exit"
+                            action permit
+                        }
+                        entry 60 {
+                            match "help"
+                            action permit
+                        }
+                        entry 70 {
+                            match "logout"
+                            action permit
+                        }
+                        entry 80 {
+                            match "password"
+                            action permit
+                        }
+                        entry 90 {
+                            match "enable"
+                            action permit
+                        }
+                        entry 100 {
+                            match "environment"
+                            action permit
+                        }
+                        entry 110 {
+                            match "ping"
+                            action permit
+                        }
+                        entry 120 {
+                            match "traceroute"
+                            action permit
+                        }
+                        entry 130 {
+                            match "commit"
+                            action permit
+                        }
+                        entry 140 {
+                            match "discard"
+                            action permit
+                        }
+                        entry 150 {
+                            match "quit-config"
+                            action permit
+                        }
+                        entry 154 {
+                            match "configure global"
+                            action permit
+                        }
+                        entry 156 {
+                            match "configure private"
+                            action permit
+                        }
+                        entry 158 {
+                            match "configure exclusive"
+                            action permit
+                        }
+                        entry 159 {
+                            match "configure read-only"
+                            action permit
+                        }
+                        entry 160 {
+                            match "configure service"
+                            action permit
+                        }
+                        entry 900 {
+                            match "configure"
+                            action deny
+                        }
+                    }
+                }
+                user-template "radius-default" {
+                    profile "default"
+                    access {
+                        console true
+                        ssh-cli true
+                    }
+                }
+            }
+            user-params {
+                authentication-order {
+                    order [radius local]
+                }
+            }
+        }
+    }
+}

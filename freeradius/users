@@ -1,0 +1,11 @@
+readonly    Cleartext-Password := "readonly123"
+            Timetra-Access = console,
+            Timetra-Profile = "read-only"
+
+readwrite   Cleartext-Password := "readwrite123"
+            Timetra-Access = console,
+            Timetra-Profile = "read-write"
+
+svcadmin    Cleartext-Password := "svcadmin123"
+            Timetra-Access = console,
+            Timetra-Profile = "service-config"

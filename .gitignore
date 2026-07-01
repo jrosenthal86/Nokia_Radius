@@ -1,0 +1,13 @@
+# containerlab runtime state (contains generated node configs + private TLS keys)
+clab-*/
+*.clab.yaml
+.clab*
+
+# Nokia SR-SIM license — proprietary, bring your own
+license.txt
+
+# editor / OS cruft
+.claude/
+.vscode/
+.DS_Store
+*.log

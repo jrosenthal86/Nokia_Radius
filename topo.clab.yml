@@ -1,0 +1,36 @@
+name: "Nokia_Radius"
+prefix: ""
+
+mgmt:
+  network: net3         # management network name
+  ipv4-subnet: 172.20.100.0/24
+
+topology:
+  kinds:
+   nokia_srsim:
+    license: license.txt
+    image: localhost/nokia/srsim:26.3.R1
+
+   linux:
+    image: ghcr.io/mfzhsn/network-multitool-sshd:0.0.2
+
+  nodes:
+    e2n:
+      kind: nokia_srsim
+      type: ixr-e2n
+      mgmt-ipv4: 172.20.100.2
+      startup-config: radius-aaa.partial.txt
+    sr1:
+      kind: nokia_srsim
+      type: sr-1
+      mgmt-ipv4: 172.20.100.3
+      startup-config: radius-aaa.partial.txt
+
+    freeradius:
+      kind: linux
+      image: freeradius/freeradius-server:latest
+      mgmt-ipv4: 172.20.100.100
+      binds:
+        - freeradius/clients.conf:/etc/raddb/clients.conf
+        - freeradius/users:/etc/raddb/mods-config/files/authorize
+      cmd: -X
